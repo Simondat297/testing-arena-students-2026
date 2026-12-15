@@ -20,6 +20,9 @@ def test_parse_time_regular_time():
     assert parse_time("00:00") == 0
     assert parse_time("0:59") == 59
     assert parse_time("23:0") == 1380
+    assert parse_time("9:05") == 545
+    assert parse_time("09:5") == 545
+
     with pytest.raises(ValueError):
         parse_time("11;12")
     with pytest.raises(ValueError):
