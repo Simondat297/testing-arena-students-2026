@@ -40,6 +40,30 @@ def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
     assert parse_measurement("Oslo;00:00;-12") == ("Oslo", 0, -12.0)
     assert parse_measurement("Oslo;23:59;0") == ("Oslo", 1439, 0.0)
+    with pytest.raises(ValueError):
+        parse_measurement(None)
+    with pytest.raises(ValueError):
+        parse_measurement(123)
+    with pytest.raises(ValueError):
+        parse_measurement("")
+    with pytest.raises(ValueError):
+        parse_measurement("Berlin;14:21")
+    with pytest.raises(ValueError):
+        parse_measurement("Berlin;14:21;3.5;extra")
+    with pytest.raises(ValueError):
+        parse_measurement("Berlin;14:21;3.5;")
+    with pytest.raises(ValueError):
+        parse_measurement("Berlin,14:21,3.5")
+    with pytest.raises(ValueError):
+        parse_measurement(";14:21;3.5")
+    with pytest.raises(ValueError):
+        parse_measurement("   ;14:21;3.5")
+    with pytest.raises(ValueError):
+        parse_measurement("Berlin;24:00;3.5")
+    with pytest.raises(ValueError):
+        parse_measurement("Berlin;Honigkuchen;3.5")
+    with pytest.raises(ValueError):
+        parse_measurement("Berlin;;3.5")
     
 
 
