@@ -22,19 +22,27 @@ def test_parse_time_regular_time():
     assert parse_time("23:0") == 1380
     assert parse_time("9:05") == 545
     assert parse_time("09:5") == 545
-
+    with pytest.raises(ValueError):
+        parse_time("123:456")
     with pytest.raises(ValueError):
         parse_time("11;12")
     with pytest.raises(ValueError):
         parse_time("24:12")
     with pytest.raises(ValueError):
-        parse_time("11:61")
+        parse_time("11:60")
     with pytest.raises(ValueError):
-        parse_time("Honigkuchen;12")
+        parse_time("Honigkuchen:12")
+    with pytest.raises(ValueError):
+            parse_time("Honigkuchen:Pferd")
 
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
+    assert parse_measurement("Oslo;00:00;-12") == ("Oslo", 0, -12.0)
+    assert parse_measurement("Oslo;23:59;0") == ("Oslo", 1439, 0.0)
+    
+
+
 
 
 def test_filter_by_temperature_regular_values():
