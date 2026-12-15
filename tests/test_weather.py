@@ -1,3 +1,4 @@
+import pytest
 """Starter tests for the weather module.
 
 These tests deliberately cover only ordinary examples. They show how pytest works,
@@ -15,6 +16,18 @@ from weather import (
 
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
+    assert parse_time("0:0") == 0
+    assert parse_time("00:00") == 0
+    assert parse_time("0:59") == 59
+    assert parse_time("23:0") == 1380
+    with pytest.raises(ValueError):
+        parse_time("11;12")
+    with pytest.raises(ValueError):
+        parse_time("24:12")
+    with pytest.raises(ValueError):
+        parse_time("11:61")
+    with pytest.raises(ValueError):
+        parse_time("Honigkuchen;12")
 
 
 def test_parse_measurement_regular_line():
